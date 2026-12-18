@@ -1,23 +1,18 @@
 const USER = "zakaryoyormatov2-creator";
 // Featured GitHub projects; live data is pulled from the GitHub API.
 const projects = [
-  {repo:"The-World-of-Books", desc:"BookHouse — Django (MVT) platform for managing books, authors and publishers with full CRUD. Deployed on Render.", lang:"HTML"},
-  {repo:"Union-Smart-Technology", desc:"Company website, deployed on GitHub Pages.", lang:"HTML"},
-  {repo:"Business-system", desc:"Web page for a business system, deployed on GitHub Pages.", lang:"HTML"},
-  {repo:"ABC-Auto", desc:"Car dealership website, deployed on GitHub Pages.", lang:"HTML"},
+  {repo:"Street-Play-first-version", title:"Street Play", lang:"Python",
+   desc:"Sports field booking platform: fields, bookings, teams, matches, ratings, payments and notifications.",
+   stack:["Django","DRF","JWT","Channels","Celery","Redis","PostgreSQL"]},
+  {repo:"Mini-Library", title:"Mini Library", lang:"Python",
+   desc:"Online bookstore with books, authors, categories and reviews, user registration with email verification, password reset and filtering.",
+   stack:["Django","PostgreSQL","Django Templates"]},
 ];
 const shots = {
-  "The-World-of-Books":"assets/img/world-of-books.png",
-  "Union-Smart-Technology":"assets/img/union-smart.png",
-  "Business-system":"assets/img/business-system.png",
-  "ABC-Auto":"assets/img/abc-auto.png",
+  "Street-Play-first-version":"assets/img/Street-Play-first-version.png",
+  "Mini-Library":"assets/img/Mini-Library.png",
 };
-const homepages = {
-  "The-World-of-Books":"https://exam-1-x0r3.onrender.com",
-  "Union-Smart-Technology":"https://zakaryoyormatov2-creator.github.io/Union-Smart-Technology/",
-  "Business-system":"https://zakaryoyormatov2-creator.github.io/Business-system/",
-  "ABC-Auto":"https://zakaryoyormatov2-creator.github.io/ABC-Auto/",
-};
+const homepages = {};
 const colors = {Python:"#3572A5",HTML:"#e34c26",CSS:"#563d7c",JavaScript:"#f1e05a"};
 const arrow = '<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M7 17L17 7M7 7h10v10"/></svg>';
 
@@ -26,12 +21,13 @@ function render(live = {}){
     const r = live[p.repo] || {};
     const lang = r.language || p.lang;
     const home = r.homepage || homepages[p.repo];
-    const desc = r.description || p.desc;
+    const desc = p.desc;
     const url = `https://github.com/${USER}/${p.repo}`;
     return `<div class="card">
       <a class="shot" href="${home||url}" target="_blank" rel="noopener"><img src="${shots[p.repo]}" alt="${p.repo} homepage screenshot" loading="lazy"></a>
-      <h3><a href="${url}" target="_blank" rel="noopener">${p.repo.replace(/-/g," ")}</a>${arrow}</h3>
+      <h3><a href="${url}" target="_blank" rel="noopener">${p.title}</a>${arrow}</h3>
       <p>${desc}</p>
+      <div class="stack">${p.stack.map(t=>`<span>${t}</span>`).join("")}</div>
       <div class="meta"><span><i class="dot" style="background:${colors[lang]||'#888'}"></i>${lang}</span>${r.stargazers_count?`<span>★ ${r.stargazers_count}</span>`:""}</div>
       <div class="links"><a href="${url}" target="_blank" rel="noopener">Code</a>${home?`<a href="${home}" target="_blank" rel="noopener">Demo</a>`:""}</div>
     </div>`;
