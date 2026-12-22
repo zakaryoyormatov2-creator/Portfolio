@@ -58,3 +58,15 @@ footer{padding:36px 0;border-top:1px solid var(--line);color:var(--muted);font-s
 .card:hover .shot img{transform:scale(1.05)}
 .stack{display:flex;flex-wrap:wrap;gap:6px}
 .stack span{font-size:12px;padding:3px 10px;border-radius:999px;border:1px solid var(--line);color:var(--accent);background:rgba(139,157,255,.08)}
+
+/* Mobile fixes */
+html,body{overflow-x:hidden;max-width:100%}
+.grid{grid-template-columns:repeat(auto-fill,minmax(min(250px,100%),1fr))}
+.btn{max-width:100%;overflow-wrap:anywhere;justify-content:center}
+.card p,.contact p,header p{overflow-wrap:anywhere}
+@media(max-width:560px){
+  nav ul{gap:14px;font-size:13px}
+  .logo{font-size:14px}
+  .btns .btn{flex:1 1 100%}
+  .skill{font-size:13px;padding:7px 13px}
+}
