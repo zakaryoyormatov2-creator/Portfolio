@@ -1,7 +1,7 @@
 const USER = "zakaryoyormatov2-creator";
 // Featured GitHub projects; live data is pulled from the GitHub API.
 const projects = [
-  {repo:"Najot_Zamona", title:"Najot Zamona", lang:"Python", img:"assets/img/najot-zamona.png", private:true,
+  {repo:"Najot_Zamona", title:"Najot Zamona", lang:"Python", img:"assets/img/najot-zamona.png", private:true, demo:"https://t.me/najot_zamona_bot", demoLabel:"Open in Telegram →",
    desc:"Telegram shop bot: product catalogue, ordering flow with delivery details, messages to admin, admin commands for products and orders, and an AI assistant powered by Groq. Runs 24/7 on Render.",
    stack:["aiogram 3","SQLAlchemy","PostgreSQL","Groq AI","Render"]},
   {repo:"INNOMA.VC", title:"INNOMA.VC", lang:"HTML", img:"assets/img/innoma.png", demo:"projects/innoma/",
