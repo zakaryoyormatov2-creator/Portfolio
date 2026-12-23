@@ -1,6 +1,9 @@
 const USER = "zakaryoyormatov2-creator";
 // Featured GitHub projects; live data is pulled from the GitHub API.
 const projects = [
+  {repo:"Minibank", title:"MiniBank", lang:"Python", img:"assets/img/minibank.png", private:true,
+   desc:"Mobile wallet REST API: customer profiles, wallets and bank cards, top-up, transfers and withdrawals with balance checks in atomic transactions, service payments, favourites and notifications. Documented with Swagger / ReDoc.",
+   stack:["Django","DRF","django-filter","drf-spectacular","Swagger"]},
   {repo:"Najot_Zamona", title:"Najot Zamona", lang:"Python", img:"assets/img/najot-zamona.png", private:true, demo:"https://t.me/najot_zamona_bot", demoLabel:"Open in Telegram →",
    desc:"Telegram shop bot: product catalogue, ordering flow with delivery details, messages to admin, admin commands for products and orders, and an AI assistant powered by Groq. Runs 24/7 on Render.",
    stack:["aiogram 3","SQLAlchemy","PostgreSQL","Groq AI","Render"]},
